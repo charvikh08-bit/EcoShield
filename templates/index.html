@@ -1,0 +1,415 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoShield | Environmental Intelligence Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="dashboard-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">🌿</div>
+            <div>
+                <h2>EcoShield</h2>
+                <span>Environmental Intelligence</span>
+            </div>
+        </div>
+        <div class="sidebar-label">MAIN MENU</div>
+        <nav class="navigation">
+            <a href="#overview" class="nav-link active"><span>▦</span> Overview</a>
+            <a href="#environment" class="nav-link"><span>🌍</span> Environment</a>
+            <a href="#water" class="nav-link"><span>💧</span> Water Analysis</a>
+            <a href="#extraction" class="nav-link"><span>📈</span> Resource Trends</a>
+            <a href="#risk" class="nav-link"><span>📊</span> Risk Assessment</a>
+            <a href="#alerts" class="nav-link"><span>🔔</span> Alerts</a>
+            <a href="#reports" class="nav-link"><span>📑</span> Reports</a>
+        </nav>
+        <div class="sidebar-label">SYSTEM</div>
+        <nav class="navigation">
+            <a href="#recommendations" class="nav-link"><span>💡</span> Recommendations</a>
+            <a href="#about" class="nav-link"><span>ⓘ</span> About EcoShield</a>
+        </nav>
+        <div class="sidebar-bottom">
+            <div class="sidebar-status">
+                <span class="online-dot"></span>
+                System Operational
+            </div>
+            <p>EcoShield v1.0</p>
+            <p>Protecting our planet through data.</p>
+        </div>
+    </aside>
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- TOP BAR -->
+        <header class="topbar">
+            <div class="breadcrumb">
+                <span>EcoShield</span>
+                <span>/</span>
+                <strong>Dashboard</strong>
+            </div>
+            <div class="topbar-right">
+                <div class="system-indicator">
+                    <span class="online-dot"></span>
+                    Live Dashboard
+                </div>
+                <button class="icon-button" aria-label="Notifications">🔔</button>
+                <div class="profile">
+                    <div class="profile-avatar">ES</div>
+                    <div>
+                        <strong>EcoShield Admin</strong>
+                        <small>Environmental Analyst</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section" id="overview">
+            <div class="welcome-content">
+                <div class="eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    ENVIRONMENTAL INTELLIGENCE PLATFORM
+                </div>
+                <h1>Monitor Today.<br><span>Protect Tomorrow.</span></h1>
+                <p>
+                    A unified environmental monitoring platform that helps
+                    identify potential threats, understand environmental
+                    patterns, and support informed decisions.
+                </p>
+                <div class="welcome-actions">
+                    <a href="#risk" class="primary-button">Explore Risk Analysis →</a>
+                    <a href="#reports" class="secondary-button">View Reports</a>
+                </div>
+            </div>
+            <div class="welcome-visual">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="planet">🌍</div>
+                <div class="floating-chip chip-one">🌱 Sustainability</div>
+                <div class="floating-chip chip-two">💧 Water Health</div>
+                <div class="floating-chip chip-three">🌦 Climate Data</div>
+            </div>
+        </section>
+        <!-- DASHBOARD OVERVIEW -->
+        <section class="section-heading">
+            <div>
+                <span class="section-kicker">YOUR ENVIRONMENT AT A GLANCE</span>
+                <h2>Dashboard Overview</h2>
+                <p>Key indicators from the environmental monitoring system.</p>
+            </div>
+            <span class="date-label" id="dataStatus">Connecting to EcoShield data…</span>
+        </section>
+        <!-- METRIC CARDS -->
+        <section class="metric-grid">
+            <article class="metric-card green-card">
+                <div class="metric-top">
+                    <span class="metric-icon">💧</span>
+                    <span class="metric-tag">Water</span>
+                </div>
+                <p class="metric-title">Water Demand Model</p>
+                <h3 id="waterAvailabilityValue">Loading</h3>
+                <div class="metric-progress"><div style="width:100%"></div></div>
+                <p class="metric-note">Random Forest model · synthetic training data</p>
+            </article>
+            <article class="metric-card blue-card">
+                <div class="metric-top">
+                    <span class="metric-icon">🌊</span>
+                    <span class="metric-tag">Resource</span>
+                </div>
+                <p class="metric-title">Groundwater Worsening</p>
+                <h3 id="depletionRiskValue">—</h3>
+                <div class="metric-progress"><div id="groundwaterProgress" style="width:0%"></div></div>
+                <p class="metric-note">Share of analysed stations with increasing depth</p>
+            </article>
+            <article class="metric-card purple-card">
+                <div class="metric-top">
+                    <span class="metric-icon">⚠️</span>
+                    <span class="metric-tag">Monitoring</span>
+                </div>
+                <p class="metric-title">Environmental Alerts</p>
+                <h3 id="environmentalAlertsValue">—</h3>
+                <div class="metric-bottom">
+                    <span class="status-pill status-warning">Needs review</span>
+                </div>
+                <p class="metric-note">Unusual rainfall events · 2020–2022</p>
+            </article>
+            <article class="metric-card pink-card">
+                <div class="metric-top">
+                    <span class="metric-icon">📈</span>
+                    <span class="metric-tag">Analytics</span>
+                </div>
+                <p class="metric-title">Transaction Model</p>
+                <h3 id="suspiciousTransactionsValue">Loading</h3>
+                <div class="metric-bottom">
+                    <span class="status-pill status-info">Isolation Forest</span>
+                </div>
+                <p class="metric-note">Synthetic transaction data · on-demand checks</p>
+            </article>
+        </section>
+        <!-- ENVIRONMENTAL ANALYTICS -->
+        <section class="section-heading" id="environment">
+            <div>
+                <span class="section-kicker">DATA VISUALIZATION</span>
+                <h2>Environmental Analytics</h2>
+                <p>Visual representation of environmental indicators.</p>
+            </div>
+        </section>
+        <section class="chart-grid">
+            <div class="panel chart-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Environmental Trend</h3>
+                        <p>Illustrative monthly monitoring data</p>
+                    </div>
+                    <span class="chart-label green-label">Monthly</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="environmentChart"></canvas>
+                </div>
+            </div>
+            <div class="panel chart-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Threat Distribution</h3>
+                        <p>Illustrative distribution by category</p>
+                    </div>
+                    <span class="chart-label purple-label">Overview</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="threatChart"></canvas>
+                </div>
+            </div>
+        </section>
+        <section class="chart-grid" id="extraction">
+            <div class="panel chart-panel">
+                <div class="panel-heading"><div><h3>Groundwater Depth Over Time</h3><p>Average annual depth across Faridabad monitoring stations (metres below ground level)</p></div><span class="chart-label blue-label">2008–2022</span></div>
+                <div class="chart-container"><canvas id="groundwaterChart"></canvas></div>
+            </div>
+            <div class="panel chart-panel">
+                <div class="panel-heading"><div><h3>Resource Extraction Trend</h3><p>Synthetic extraction and availability indices; illustrative only</p></div><span class="chart-label purple-label">2016–2026</span></div>
+                <div class="chart-container"><canvas id="extractionChart"></canvas></div>
+            </div>
+        </section>
+        <!-- ENVIRONMENT PREDICTION -->
+        <section class="panel info-card">
+            <div class="prediction-heading">
+                <div class="prediction-icon environment-icon">🌍</div>
+                <div>
+                    <span class="section-kicker">ENVIRONMENTAL INTELLIGENCE</span>
+                    <h3>Environmental Risk Prediction</h3>
+                    <p>Enter environmental conditions to assess the sample risk category.</p>
+                </div>
+            </div>
+            <p>EcoShield evaluates historical rainfall anomalies and groundwater depth trends for Faridabad (2020–2022). This is a prototype monitoring indicator, not an official warning or a user-input prediction.</p>
+
+            <div id="environmentPredictionResult" class="day2-result" aria-live="polite">
+                Loading environmental monitoring assessment…
+            </div>
+        </section>
+        <!-- RISK ASSESSMENT -->
+        <section class="section-heading" id="risk">
+            <div>
+                <span class="section-kicker">INTELLIGENT MONITORING</span>
+                <h2>Environmental Risk Assessment</h2>
+                <p>Review the backend monitoring assessment for Faridabad.</p>
+            </div>
+        </section>
+        <section class="risk-grid">
+            <div class="panel risk-panel" id="riskAssessmentSummary">
+                <div class="panel-heading"><div><h3>Faridabad Monitoring Summary</h3><p>Calculated from historical rainfall anomalies and groundwater station trends.</p></div><span class="status-pill status-info" id="riskPriorityBadge">Loading</span></div>
+                <div class="risk-item"><div class="risk-details"><span>Unusual rainfall events (2020–2022)</span><strong id="riskRainfallCount">—</strong></div></div>
+                <div class="risk-item"><div class="risk-details"><span>Groundwater stations analysed</span><strong id="riskStationsCount">—</strong></div></div>
+                <div class="risk-item"><div class="risk-details"><span>Stations with increasing groundwater depth</span><strong id="riskWorseningCount">—</strong></div></div>
+                <p class="metric-note" id="riskNote">Loading monitoring assessment…</p>
+            </div>
+            <div class="panel insight-panel">
+                <div class="insight-icon">🧠</div>
+                <span class="section-kicker">ECO INSIGHT</span>
+                <h3>Understand the signals behind environmental change.</h3>
+                <p>
+                    EcoShield brings environmental indicators together
+                    to help users review trends, identify areas that
+                    may need attention, and explore preventive actions.
+                </p>
+                <a href="#recommendations" class="text-link">View recommendations →</a>
+                <div class="insight-decoration">🌿</div>
+            </div>
+        </section>
+        <!-- WATER ANALYSIS -->
+        <section class="section-heading" id="water">
+            <div>
+                <span class="section-kicker">RESOURCE MONITORING</span>
+                <h2>Water Resource Analysis</h2>
+                <p>Illustrative demand forecasting using the trained model and synthetic data.</p>
+            </div>
+            <span class="table-count">3 sample records</span>
+        </section>
+        <!-- WATER PREDICTION -->
+        <section class="panel info-card">
+            <div class="prediction-heading">
+                <div class="prediction-icon water-icon">💧</div>
+                <div>
+                    <span class="section-kicker">WATER RESOURCE INTELLIGENCE</span>
+                    <h3>Water Demand Prediction</h3>
+                    <p>Enter the required information to forecast water demand.</p>
+                </div>
+            </div>
+            <form id="waterPredictionForm" class="day2-form">
+                <div class="form-field">
+                    <label for="waterMonth">Month (1–12)</label>
+                    <input type="number" id="waterMonth" min="1" max="12" step="1" placeholder="Enter month" required>
+                </div>
+                <div class="form-field">
+                    <label for="waterConsumption">Previous Month Consumption (synthetic units)</label>
+                    <input type="number" id="waterConsumption" min="0" step="any" placeholder="Enter consumption" required>
+                </div>
+                <div class="form-field">
+                    <label for="waterRainfall">Rainfall (mm)</label>
+                    <input type="number" id="waterRainfall" min="0" step="any" placeholder="Enter rainfall" required>
+                </div>
+                <div class="form-field">
+                    <label for="waterAverage3Months">Previous 3-Month Average (synthetic units)</label>
+                    <input type="number" id="waterAverage3Months" min="0" step="any" placeholder="Enter 3-month average" required>
+                </div>
+                <button type="submit">Predict Water Demand →</button>
+            </form>
+            <div id="waterPredictionResult" class="day2-result" aria-live="polite">
+                Your water demand prediction will appear here.
+            </div>
+        </section>
+        <!-- GROUNDWATER DATA TABLE -->
+        <section class="panel table-panel">
+            <div class="table-toolbar"><div><h3>Faridabad Groundwater Records</h3><p>Historical station measurements from the groundwater dataset.</p></div><span class="table-category">💧 Groundwater monitoring</span></div>
+            <div class="table-responsive"><table><thead><tr><th>STATION</th><th>YEAR</th><th>GROUNDWATER DEPTH (M BGL)</th></tr></thead><tbody id="groundwaterTableBody"><tr><td colspan="3">Loading groundwater records…</td></tr></tbody></table></div>
+            <p class="metric-note">M BGL = metres below ground level. A larger value indicates a deeper water table.</p>
+        </section>
+        <!-- TRANSACTION ANOMALY CHECK -->
+        <section class="section-heading" id="transactions"><div><span class="section-kicker">RESOURCE TRANSPARENCY</span><h2>Suspicious Transaction Screening</h2><p>Check a transaction using the trained Isolation Forest anomaly-detection model.</p></div></section>
+        <section class="panel info-card">
+            <div class="prediction-heading"><div class="prediction-icon environment-icon">🔎</div><div><span class="section-kicker">ANOMALY DETECTION</span><h3>Transaction Analysis</h3><p>Enter transaction details to check whether the record appears unusual.</p></div></div>
+            <form id="transactionForm" class="day2-form">
+                <div class="form-field"><label for="transactionAmount">Transaction Amount</label><input type="number" id="transactionAmount" min="0" step="any" required placeholder="Enter amount"></div>
+                <div class="form-field"><label for="transactionQuantity">Resource Quantity</label><input type="number" id="transactionQuantity" min="0.0001" step="any" required placeholder="Enter quantity"></div>
+                <div class="form-field"><label for="transactionFrequency">Transaction Frequency</label><input type="number" id="transactionFrequency" min="0" step="any" required placeholder="Enter frequency"></div>
+                <button type="submit">Analyse Transaction →</button>
+            </form>
+            <div id="transactionResult" class="day2-result" aria-live="polite">Transaction analysis results will appear here. An anomaly flag is not proof of fraud.</div>
+        </section>
+        <!-- ALERTS -->
+        <section class="section-heading" id="alerts">
+            <div>
+                <span class="section-kicker">IMPORTANT UPDATES</span>
+                <h2>Environmental Alerts</h2>
+                <p>Sample notifications that demonstrate how alerts can appear.</p>
+            </div>
+        </section>
+        <section class="alert-grid">
+            <article class="alert-card alert-yellow"><div class="alert-symbol">🌧️</div><div><span class="alert-type">HISTORICAL SIGNAL</span><h3>Unusual Rainfall Activity</h3><p id="rainfallAlertText">Loading historical rainfall anomaly summary…</p><small>Faridabad · 2020–2022</small></div></article>
+            <article class="alert-card alert-blue"><div class="alert-symbol">💧</div><div><span class="alert-type">GROUNDWATER TREND</span><h3>Groundwater Monitoring</h3><p id="groundwaterAlertText">Loading groundwater station trends…</p><small>Historical station measurements</small></div></article>
+            <article class="alert-card alert-red"><div class="alert-symbol">⚠️</div><div><span class="alert-type">MODEL LIMITATION</span><h3>Prototype Assessment</h3><p>Monitoring priority is an experimental indicator, not an official environmental warning.</p><small>Interpret results with care</small></div></article>
+        </section>
+        <!-- RECOMMENDATIONS -->
+        <section class="section-heading" id="recommendations">
+            <div>
+                <span class="section-kicker">TAKE ACTION</span>
+                <h2>Eco Recommendations</h2>
+                <p>Practical actions that support environmental protection.</p>
+            </div>
+        </section>
+        <section class="recommendation-grid">
+            <article class="recommendation-card">
+                <div class="recommendation-icon green-icon">💧</div>
+                <h3>Conserve Water</h3>
+                <p>Encourage rainwater harvesting, efficient irrigation, and responsible water use.</p>
+                <span class="recommendation-tag">Water conservation</span>
+            </article>
+            <article class="recommendation-card">
+                <div class="recommendation-icon blue-icon">🌳</div>
+                <h3>Protect Green Spaces</h3>
+                <p>Support tree plantation, biodiversity protection, and sustainable land use.</p>
+                <span class="recommendation-tag">Biodiversity</span>
+            </article>
+            <article class="recommendation-card">
+                <div class="recommendation-icon purple-icon">♻️</div>
+                <h3>Reduce Waste</h3>
+                <p>Promote recycling, waste segregation, and responsible consumption.</p>
+                <span class="recommendation-tag">Waste management</span>
+            </article>
+            <article class="recommendation-card">
+                <div class="recommendation-icon pink-icon">☀️</div>
+                <h3>Clean Energy</h3>
+                <p>Explore renewable energy sources and energy-efficient practices.</p>
+                <span class="recommendation-tag">Sustainability</span>
+            </article>
+        </section>
+        <!-- REPORTS -->
+        <section class="section-heading" id="reports">
+            <div>
+                <span class="section-kicker">DOCUMENTATION</span>
+                <h2>Reports & Data Summary</h2>
+                <p>Report generation is not connected in this prototype; these entries are placeholders.</p>
+            </div>
+        </section>
+        <section class="panel report-panel">
+            <div class="report-row">
+                <div class="report-file">📄</div>
+                <div class="report-info">
+                    <strong>Environmental Overview Report</strong>
+                    <small>Summary of environmental indicators · Demo entry</small>
+                </div>
+                <span class="report-format">PDF</span>
+                <span class="report-status">Sample</span>
+            </div>
+            <div class="report-row">
+                <div class="report-file purple-file">📊</div>
+                <div class="report-info">
+                    <strong>Water Resource Analysis</strong>
+                    <small>Example regional water data · Demo entry</small>
+                </div>
+                <span class="report-format">PDF</span>
+                <span class="report-status">Sample</span>
+            </div>
+            <div class="report-row">
+                <div class="report-file blue-file">🌦</div>
+                <div class="report-info">
+                    <strong>Climate Monitoring Summary</strong>
+                    <small>Example climate observations · Demo entry</small>
+                </div>
+                <span class="report-format">PDF</span>
+                <span class="report-status">Sample</span>
+            </div>
+        </section>
+        <!-- ABOUT -->
+        <section class="about-banner" id="about">
+            <div class="about-symbol">🌍</div>
+            <div>
+                <span>ABOUT ECOSHIELD</span>
+                <h2>Technology for a greener tomorrow.</h2>
+                <p>
+                    EcoShield is an environmental intelligence project
+                    designed to organize environmental information,
+                    visualize trends, and support awareness and
+                    responsible decision-making.
+                </p>
+            </div>
+        </section>
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div>
+                <strong>🌿 EcoShield</strong>
+                <p>Environmental Intelligence Platform</p>
+            </div>
+            <p>© 2026 EcoShield. Academic project prototype.</p>
+        </footer>
+    </main>
+</div>
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>
