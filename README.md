@@ -1,5 +1,4 @@
 # EcoShield
-# EcoShield
 ### Environmental Intelligence and Resource Management Platform
 
 **Monitor. Predict. Protect.**
