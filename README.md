@@ -86,7 +86,6 @@ EcoShield/
 │
 ├── data/
 │   ├── rainfall.csv
-│   ├── historical_rainfall.csv
 │   ├── monthly_rainfall_summary.csv
 │   ├── rainfall_anomaly_events.csv
 │   ├── groundwater_combined.csv
@@ -136,7 +135,7 @@ EcoShield/
 ### Step 1: Clone the repository
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/charvikh08-bit/EcoShield
 cd EcoShield
 ```
 
@@ -227,15 +226,3 @@ EcoShield is envisioned as a decision-support platform for:
 ## 10. Team
 
 Developed by a team of two as a hackathon project.
-
----
-
-## 11. License
-
-This project is intended to be distributed under the MIT License. Refer to the `LICENSE` file for licensing terms, if included.
-
----
-
-**EcoShield — Monitor. Predict. Protect.**
-
-*Towards data-driven environmental monitoring and sustainable resource management.*
